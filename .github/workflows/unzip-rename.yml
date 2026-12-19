@@ -1,0 +1,49 @@
+name: Unzip and rename site
+
+on:
+  push:
+    paths:
+      - "scripting-site.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unzip-rename
+  cancel-in-progress: true
+
+jobs:
+  unzip-rename:
+    runs-on: ubuntu-latest
+    env:
+      ZIP_FILE: scripting-site.zip
+      OUT_DIR: site
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Unzip into a clean output folder
+        run: |
+          test -f "$ZIP_FILE"
+          rm -rf "$OUT_DIR"
+          mkdir -p "$OUT_DIR"
+          unzip -q "$ZIP_FILE" -d "$OUT_DIR"
+
+      - name: Rename scripting.html to index.html
+        run: |
+          src=$(find "$OUT_DIR" -name scripting.html -print -quit)
+          test -n "$src"
+          mv "$src" "$(dirname "$src")/index.html"
+
+      - name: Commit the extracted site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$OUT_DIR"
+          if git diff --cached --quiet; then
+            echo "Nothing changed, skipping commit."
+            exit 0
+          fi
+          git commit -m "Unzip site and rename scripting.html to index.html"
+          git push
