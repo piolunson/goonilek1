@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promilek · Scripting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caacupe+One&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+body {
+	background-color: #010101;
+	background-image: url("waves_traced.svg");
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
+	cursor: url("cursor.svg") 16 16, pointer;
+	font-family: "Bebas Neue", sans-serif;
+}
+a { text-decoration: none; color: inherit; }
+
+.menu {
+	background: #0d0d0d;
+	padding: 20px 30px;
+	margin-left: 15px;
+	margin-right: 15px;
+	margin-top: 20px;
+	box-sizing: border-box;
+	display: flex;
+}
+.menu, .menu * { cursor: url("cursor.svg") 16 16, auto; }
+
+.button {
+	background: url("logo.svg");
+	font-size: 25px;
+	padding: 15px 15px;
+	color: #e7e5e2;
+	border: none;
+	display: flex;
+	transition: 1s;
+	background-repeat: no-repeat;
+}
+.button:hover, active { color: #e7e5e2; cursor: url("cursor-hover.svg") 16 16, pointer; }
+
+.przycisk {
+	background: #0d0d0d;
+	font-size: 25px;
+	color: #e7e5e2;
+	display: flex;
+	border: none;
+	transition: 1s;
+	background-repeat: no-repeat;
+	font-family: "Bebas Neue", sans-serif;
+	margin-left: 15px;
+}
+.przycisk:hover, active { color: #e7e5e2; cursor: url("cursor-hover.svg") 16 16, pointer; }
+
+.boxy {
+	padding: 20px 30px;
+	font-size: 25px;
+	background: #0d0d0d;
+	margin-left: 145px;
+	margin-right: 145px;
+	text-align: left;
+	margin-top: 100px;
+	font-family: "Ubuntu", sans-serif;
+	color: white;
+}
+.copyboxy {
+	padding: 20px 30px;
+	font-size: 25px;
+	background: #0d0d0d;
+	margin-left: 145px;
+	margin-right: 145px;
+	text-align: left;
+	margin-top: 50px;
+	font-family: "Ubuntu", sans-serif;
+	color: white;
+}
+.boxy-napis { display: inline-block; transform: translateX( 10px ); }
+.boxy-podnapis { display: inline-block; margin-top: 0; margin-left: 10px; }
+.boxy-podnapis, .boxy li { font-size: 20px; line-height: 1.5; }
+.boxy-podnapis { display: block; }
+.boxy h4 { margin: 24px 0 0 10px; font-size: 22px; color: #e7e5e2; }
+.boxy ul, .boxy ol { margin: 8px 0 0 10px; padding-left: 30px; }
+.boxy a.link { border-bottom: 2px solid #571000; }
+.boxy a.link:hover { color: #e7e5e2; border-bottom-color: #e7e5e2; }
+.boxy-avatar { float: right; width: 120px; height: 120px; object-fit: cover; border: 5px solid #571000; border-radius: 8px; margin: 0 0 10px 20px; }
+
+.mini-boxy {
+	display: flex;
+	gap: 20px;
+	margin-top: 50px;
+	margin-left: 200px;
+	margin-right: 200px;
+	align-items: stretch;
+}
+.mini-box {
+	display: flex;
+	box-sizing: border-box;
+	padding: 30px;
+	color: white;
+	background: #0d0d0d;
+	text-align: left;
+	flex: 1 1 0;
+	font-size: 25px;
+	min-width: 0;
+	position: relative;
+	height: 175px;
+	overflow: visible;
+	flex-direction: column;
+	font-family: "Ubuntu", sans-serif;
+}
+.mini-box h3 { margin: 0 0 8px 0; flex-shrink: 0; }
+.mini-box::after {
+	content: "";
+	position: absolute;
+	left: 0px;
+	top: 0;
+	background: #571000;
+	width: 3px;
+	height: 0px;
+	transition: height 0.3s;
+}
+.mini-box:hover::after { height: 100%; }
+.mini-box-tresc { display: flex; align-items: flex-start; justify-content: flex-start; gap: 15px; width: 100%; }
+.mini-box-tresc span { flex: 1; min-width: 0; overflow-wrap: break-word; font-size: 20px; }
+.mini-box-tresc img { width: 120px; height: 101px; object-fit: cover; flex-shrink: 0; margin-top: -35px; border-radius: 8px; }
+
+.filemo { margin-top: 30px; text-align: center; }
+.filmikemo { width: 100%; max-width: 700px; border: 5px solid #571000; border-radius: 8px; background: black; }
+
+.pobierz {
+	display: inline-block;
+	margin-top: 15px;
+	padding: 10px 20px;
+	background: #571000;
+	color: white;
+	border-radius: 8px;
+	font-size: 20px;
+}
+.pobierz:hover { background: #360d04; }
+
+.kod-nazwa { margin: 24px 0 0 10px; font-size: 16px; color: #e7e5e2; }
+pre {
+	margin: 8px 0 0 0;
+	padding: 16px 20px;
+	background: #160a06;
+	border-left: 3px solid #571000;
+	overflow-x: auto;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #e7e5e2;
+}
+code { font-family: ui-monospace, Consolas, "Courier New", monospace; }
+
+@media (max-width: 900px) {
+	.boxy, .copyboxy { margin-left: 15px; margin-right: 15px; }
+	.mini-boxy { flex-direction: column; margin-left: 15px; margin-right: 15px; }
+	.mini-box { height: auto; min-height: 175px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu">
+	<a href="https://promilek-dev.netlify.app/"><button class="button active"></button></a>
+	<a href="https://promilek-dev.netlify.app/"><button class="przycisk">Home</button></a>
+	<a href="https://promilek-dev.netlify.app/scripting/"><button class="przycisk">Scripting</button></a>
+	<a href="https://promilek-dev.netlify.app/models/"><button class="przycisk">Models</button></a>
+</div>
+
+<div class="boxy">
+	<img class="boxy-avatar" src="media/Avatar.png" alt="My Roblox avatar">
+	<h2 class="boxy-napis">Promilek · Roblox scripting</h2>
+	<p class="boxy-podnapis">
+	Hi, I'm Promilek. I script Roblox games, mostly the server side: saving, economy, combat, movement.
+	These are systems I made myself, each with a clip of it running and the actual code, not a summary of it.
+	</p>
+</div>
+
+<div class="copyboxy">
+	<h2 class="boxy-napis">Games I scripted for</h2>
+	<p class="boxy-podnapis">Other people's games I worked on as a scripter, 1.8M+ visits in total.</p>
+</div>
+
+<div class="mini-boxy">
+	<div class="mini-box">
+		<h3><a href="https://www.roblox.com/games/78579721506911">+1 Pull Per Step</a></h3>
+		<div class="mini-box-tresc">
+			<span>Scripter · 1.46M visits</span>
+			<img src="media/Gra_pull.jpg" alt="+1 Pull Per Step cover">
+		</div>
+	</div>
+	<div class="mini-box">
+		<h3><a href="https://www.roblox.com/games/129410091769713">+1 Speed Cart Escape!</a></h3>
+		<div class="mini-box-tresc">
+			<span>Scripter · 312k visits</span>
+			<img src="media/Gra_cart.jpg" alt="+1 Speed Cart Escape! cover">
+		</div>
+	</div>
+	<div class="mini-box">
+		<h3><a href="https://www.roblox.com/games/91595028426552">Jump Into Volcano For Brainrots!</a></h3>
+		<div class="mini-box-tresc">
+			<span>Scripter · 34k visits</span>
+			<img src="media/Gra_volcano.jpg" alt="Jump Into Volcano For Brainrots! cover">
+		</div>
+	</div>
+</div>
+
+<div class="copyboxy">
+	<h2 class="boxy-napis">Hiring me</h2>
+	<p class="boxy-podnapis">
+	DM me on Discord: <b>promilek2</b>. Tell me what you need and I'll give you a price. It depends on the project,
+	mostly on how big it is and how hard the systems are, so a small fix costs a lot less than a full game loop.
+	I take PayPal or Robux through a group payout.
+	</p>
+	<h4>Systems</h4>
+	<ol>
+		<li><a class="link" href="#breakawall">Break a Wall</a></li>
+		<li><a class="link" href="#building">Building system</a></li>
+		<li><a class="link" href="#destruction">Destruction system</a></li>
+		<li><a class="link" href="#movement">Movement system</a></li>
+		<li><a class="link" href="#combat">M1 combat</a></li>
+		<li><a class="link" href="#wounds">Wounds and regeneration</a></li>
+		<li><a class="link" href="#remotes">Anti-exploit remotes</a></li>
+	</ol>
+</div>
+
+<div class="copyboxy" id="breakawall">
+	<h2 class="boxy-napis">Break a Wall</h2>
+	<p class="boxy-podnapis">
+	My own pet sim, made start to finish by me, from the egg odds to the datastore code. You unlock worlds, hatch pets,
+	rebirth, do missions, there's a bank, codes and passes. The thing I care about most: nothing that matters happens on the client.
+	</p>
+	<div class="filemo"><video class="filmikemo" controls preload="metadata" poster="media/breakawall.jpg" src="media/breakawall.mp4"></video></div>
+	<h4>Notes</h4>
+	<ul>
+		<li>Saves use session locking, so two servers can't write the same player and nothing gets duped</li>
+		<li>Pets have rarities, mutations and an index with milestone rewards</li>
+		<li>Passes and dev products only go through ProcessReceipt</li>
+	</ul>
+	<div class="kod-nazwa">Data.luau · save</div>
+<pre><code>local function session(token)
+  return {
+    Token = token,
+    JobId = game.JobId,
+    ExpiresAt = os.time() + LEASE_SECONDS,
+    Studio = if IS_STUDIO then true else nil,
+  }
+end
+
+local function tryClaim(key, userId, token)
+  local outcome = "error"
+  local ok, result = pcall(function()
+    return store:UpdateAsync(key, function(old, info)
+      outcome = "error"
+      if old ~= nil and type(old) ~= "table" then
+        outcome = "malformed"
+        return nil
+      end
+      local record = old or { SaveVersion = 0 }
+      local held = record.Session
+      if type(held) == "table" and held.Token ~= token then
+        local takeover = IS_STUDIO and held.Studio == true
+        if (tonumber(held.ExpiresAt) or 0) &gt; os.time() and not takeover then
+          outcome = "locked"
+          return nil
+        end
+      end
+      record.Session = session(token)
+      outcome = "claimed"
+      return record, info and info:GetUserIds() or { userId }, info and info:GetMetadata() or nil
+    end)
+  end)
+  if not ok then
+    return isApiDenied(result) and "denied" or "error", result
+  end
+  return outcome, result
+end</code></pre>
+</div>
+
+<div class="copyboxy" id="building">
+	<h2 class="boxy-napis">Building system</h2>
+	<p class="boxy-podnapis">
+	Plot building, using the Ice to Meet You models I made. Pick something, it follows the mouse on the grid, R turns it, red means
+	the spot is taken. The server runs the exact same grid check before placing anything, so the preview never lies and an exploiter
+	can't place through things.
+	</p>
+	<div class="filemo"><video class="filmikemo" controls preload="metadata" poster="media/placement.jpg" src="media/placement.mp4"></video></div>
+	<h4>Notes</h4>
+	<ul>
+		<li>Footprints rotate with the model, so a 4x3 shed takes 3x4 when you turn it</li>
+		<li>The layout saves per player and loads back through the same checks</li>
+		<li>Bug I hit: a model can reach the client before its parts do, and the pop-in made it almost twice as big. The server now tells the client how many parts to wait for</li>
+	</ul>
+	<div class="kod-nazwa">PlotGrid</div>
+<pre><code>--!strict
+-- Pure grid math shared by the server (authority) and the client (ghost preview), so the preview colour and the
+-- server's answer can never disagree.
+local PlotGrid = {}
+
+-- cells covered by a model of `size` at rotation `rot` (0..3 quarter turns)
+function PlotGrid.footprint(size: Vector3, rot: number, cell: number): (number, number)
+  local w = math.max(1, math.ceil(size.X / cell - 0.08))
+  local d = math.max(1, math.ceil(size.Z / cell - 0.08))
+  if rot % 2 == 1 then
+    w, d = d, w
+  end
+  return w, d
+end
+
+function PlotGrid.key(x: number, z: number): number
+  return x * 4096 + z
+end
+
+function PlotGrid.inBounds(gx: number, gz: number, w: number, d: number, cells: number): boolean
+  return gx &gt;= 0 and gz &gt;= 0 and gx + w &lt;= cells and gz + d &lt;= cells
+end
+
+-- occupancy: [key] = owner uid
+function PlotGrid.isFree(occ: { [number]: string }, gx: number, gz: number, w: number, d: number, ignore: string?): boolean
+  for x = gx, gx + w - 1 do
+    for z = gz, gz + d - 1 do
+      local o = occ[PlotGrid.key(x, z)]
+      if o and o ~= ignore then
+        return false
+      end
+    end
+  end
+  return true
+end</code></pre>
+</div>
+
+<div class="copyboxy" id="destruction">
+	<h2 class="boxy-napis">Destruction system</h2>
+	<p class="boxy-podnapis">
+	Walls break where you hit them. The wall gets cut into boxes, smaller near the hit, the small ones fly off and the rest stays,
+	so you get a messy hole instead of a perfect circle. If a chunk ends up hanging on a thin bit, it falls. Hold click for a bigger
+	shot. Walls grow back after a few seconds.
+	</p>
+	<div class="filemo"><video class="filmikemo" controls preload="metadata" poster="media/destruction.jpg" src="media/destruction.mp4"></video></div>
+	<h4>Notes</h4>
+	<ul>
+		<li>The server only sends a seed and every client rebuilds the same pieces, so debris is never replicated</li>
+		<li>Untouched halves get merged back, which took server parts per hit from 103 down to 38</li>
+		<li>Bug I hit: the meshes came in at 1% scale from the FBX and my snowball ended up 200 studs wide. Everything scales relative to the model now</li>
+	</ul>
+	<div class="kod-nazwa">Fracture · helpers</div>
+<pre><code>--!strict
+-- Box fracture + structural support, shared by server and clients.
+-- split: a block is cut along its longest axis at a random ratio, again and again, but only where it touches the
+-- crater sphere, and finer the closer it is to the hit. Small pieces inside the crater come loose, bigger and
+-- bigger blocks stay around them, so the hole is jagged and the pieces tile the original box without gaps.
+-- It is deterministic for a given seed: the server builds only the pieces that stay, every client rebuilds the
+-- loose ones from the same seed and simulates them locally, so no debris is ever replicated.
+local Fracture = {}
+
+export type Box = { cf: CFrame, size: Vector3 }
+
+-- distance from a sphere centre to an oriented box (0 when the centre is inside)
+local function distToBox(cf: CFrame, size: Vector3, c: Vector3): number
+  local p = cf:PointToObjectSpace(c)
+  local h = size / 2
+  local q = Vector3.new(math.clamp(p.X, -h.X, h.X), math.clamp(p.Y, -h.Y, h.Y), math.clamp(p.Z, -h.Z, h.Z))
+  return (p - q).Magnitude
+end
+
+local function longestAxis(size: Vector3): (Vector3, number)
+  if size.X &gt;= size.Y and size.X &gt;= size.Z then
+    return Vector3.xAxis, size.X
+  elseif size.Y &gt;= size.Z then
+    return Vector3.yAxis, size.Y
+  end
+  return Vector3.zAxis, size.Z
+end</code></pre>
+</div>
+
+<div class="copyboxy" id="movement">
+	<h2 class="boxy-napis">Movement system</h2>
+	<p class="boxy-podnapis">
+	Parkour I made for my own project: wall run (curved walls too), climb, ledge grab, slide, bars and glide, and your speed carries
+	over between them. It's a small state machine and every wall check is a raycast.
+	</p>
+	<div class="filemo"><video class="filmikemo" controls preload="metadata" poster="media/movement.jpg" src="media/movement.mp4"></video></div>
+	<h4>Notes</h4>
+	<ul>
+		<li>Running into a corner kicks you off instead of running on air</li>
+		<li>Each move has its own enter, update and exit, so adding one doesn't break the others</li>
+	</ul>
+	<div class="kod-nazwa">Controller · WallRun</div>
+<pre><code>local function wallSide()
+  -- returns hit, side (+1 right / -1 left)
+  local cf = root.CFrame
+  local best, side
+  for _, s in { 1, -1 } do
+    local r = ray(cf.Position, cf.RightVector * s * WR.Check)
+    if r and math.abs(r.Normal.Y) &lt; 0.25 then
+      if not best or r.Distance &lt; best.Distance then
+        best, side = r, s
+      end
+    end
+  end
+  return best, side
+end
+
+local function wallAhead(dir, dist, height)
+  local r = ray(root.Position + UP * (height or 0), dir * (dist or 2.4))
+  if r and math.abs(r.Normal.Y) &lt; 0.3 then
+    return r
+  end
+  return nil
+end</code></pre>
+</div>
+
+<div class="copyboxy" id="combat">
+	<h2 class="boxy-napis">M1 combat</h2>
+	<p class="boxy-podnapis">
+	The M1 string from my battlegrounds game. Four hits, the last one turns into an uppercut if you hold jump, or a downslam in the air.
+	Hits are checked on the server with a box in front of you.
+	</p>
+	<h4>Notes</h4>
+	<ul>
+		<li>Every swing gets a token, so a hit from a cancelled attack can't land late</li>
+		<li>Block, perfect parry and a counter window are from my Wolverine game (the Parry tab)</li>
+	</ul>
+	<div class="kod-nazwa">CombatService.m1 · start of the swing</div>
+<pre><code>function CombatService.m1(character: Model, opts: { up: boolean? }?): string?
+  local rec = StateService.get(character)
+  if not rec or not StateService.allows(character, "M1") then return nil end
+  local t = now()
+  local combo = rec.combo
+  if t &lt; combo.lockUntil then return nil end
+  if t - combo.last &lt; Config.M1.MinInterval then return nil end
+  -- An M1 started from Attacking must wait for the previous swing's hit frame.
+  if rec.state == "Attacking" and not character:GetAttribute("Cancelable") then return nil end
+  if t - combo.last &gt; Config.M1.ComboReset or combo.index &gt;= 4 then
+    combo.index = 0
+  end
+  combo.index += 1
+  combo.last = t
+
+  local airborne = isAirborne(character)
+  local def = Config.M1.Hits[combo.index]
+  if combo.index == 4 then
+    if airborne then
+      def = Config.M1.Downslam
+    elseif opts and opts.up then
+      def = Config.M1.Uppercut
+    end
+    combo.lockUntil = t + def.lock + Config.M1.EndLag
+  end
+  local index = combo.index
+
+  local token = StateService.set(character, "Attacking", def.lock)
+  if not token then return nil end
+  -- ...</code></pre>
+</div>
+
+<div class="copyboxy" id="wounds">
+	<h2 class="boxy-napis">Wounds and regeneration</h2>
+	<p class="boxy-podnapis">
+	Hit someone with the sword or the sniper and the wound shows up where you actually hit, then closes and you get the HP back.
+	The server keeps a tiny record per wound and every client draws it.
+	</p>
+	<div class="filemo"><video class="filmikemo" controls preload="metadata" poster="media/wounds.jpg" src="media/wounds.mp4"></video></div>
+	<h4>Notes</h4>
+	<ul>
+		<li>Shooting into a wound that's still open adds to it instead of stacking a new hole</li>
+		<li>Healing only starts once you stop getting hit</li>
+		<li>The sniper ray starts at the head and ignores hats and held weapons</li>
+	</ul>
+	<div class="kod-nazwa">Regen loop</div>
+<pre><code>local function scheduleRegen(char: Model)
+  local cfgW = Config.Wounds
+  local t = now()
+  local at = t + cfgW.regenDelay
+  for _, w in woundsFolder(char):GetChildren() do
+    local r = w:GetAttribute("RegenAt") :: number?
+    if not r or r &gt; t then
+      w:SetAttribute("RegenAt", at)
+    end
+  end
+end</code></pre>
+</div>
+
+<div class="copyboxy" id="remotes">
+	<h2 class="boxy-napis">Anti-exploit remotes</h2>
+	<p class="boxy-podnapis">
+	Not flashy, but probably the most important one. The client asks, the server decides. Every remote checks types, NaN, distance and
+	rate, and clicks come out of a budget that refills at the real max click rate, so autoclickers don't help.
+	</p>
+	<h4>Flow</h4>
+	<ol>
+		<li>client: <code>Click:FireServer(wall, count)</code></li>
+		<li>types: numbers only, no NaN, whole wall id</li>
+		<li>budget: refills at max clicks per second, capped</li>
+		<li>range: player must stand at that wall</li>
+		<li>server: damage from server stats only</li>
+	</ol>
+	<h4>Notes</h4>
+	<ul>
+		<li>Prices and odds only exist in server config</li>
+		<li>Purchases only go through ProcessReceipt</li>
+	</ul>
+	<div class="kod-nazwa">GameService</div>
+<pre><code>local function limited(st, key, perSec)
+  local now = os.clock()
+  local rec = st.limits[key]
+  if not rec or now - rec.t &gt;= 1 then
+    st.limits[key] = { t = now, n = 1 }
+    return false
+  end
+  rec.n += 1
+  return rec.n &gt; perSec
+end
+
+local function acceptClick(player, wall, count)
+  local st = states[player]
+  if not st or st.carrying then
+    return
+  end
+  if type(wall) ~= "number" or type(count) ~= "number" then
+    return
+  end
+  if wall ~= wall or count ~= count or wall ~= math.floor(wall) or count &lt;= 0 then
+    return
+  end
+  local now = os.clock()
+  local elapsed = math.clamp(now - st.lastClick, 0, 2)
+  st.clickBudget = math.min(st.clickBudget + elapsed * Config.Combat.maxClicksPerSec, Config.Combat.maxClicksPerSec * 2)
+  st.lastClick = now
+  local allowed = math.min(math.floor(count), math.floor(st.clickBudget))
+  if allowed &lt;= 0 then
+    return
+  end
+  if Rush.isInRush(player) then
+    st.clickBudget -= allowed
+    Rush.onBossClick(player, allowed)
+    return
+  end
+  local root = rootOf(player)
+  if not root or not Wall.hp(wall) or math.abs(root.Position.Z - Wall.z(wall)) &gt; Config.Combat.clickRange then
+    return
+  end
+  st.clickBudget -= allowed
+  hurtWall(player, st, wall, Logic.clickDamage(st.data) * allowed * Shop.mult("Power"))
+end
+R.Click.OnServerEvent:Connect(acceptClick)</code></pre>
+</div>
+
+<div class="copyboxy" style="margin-bottom: 50px;">
+	<h2 class="boxy-napis">Contact</h2>
+	<p class="boxy-podnapis">Discord: promilek2 · Roblox: Promilek2</p>
+	<a class="pobierz" href="https://promilek-dev.netlify.app/models/">Models portfolio</a>
+	<a class="pobierz" href="https://promilek-dev.netlify.app/">Main portfolio</a>
+</div>
+
+</body>
+</html>
